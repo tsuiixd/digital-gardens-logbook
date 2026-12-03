@@ -78,7 +78,7 @@
                 type="date"
                 class="form-control form-control-dg"
                 id="entryDate"
-                required
+                required autofocus
               />
               <div class="invalid-feedback">Por favor, selecione a data da anotação.</div>
             </div>
@@ -136,6 +136,7 @@
 
             <!-- Botões de Ação -->
             <div class="d-flex justify-content-end align-items-center gap-3 pt-3 border-top">
+              <button type="button" id="limpar" class="btn btn-forest-outline px-4">Limpar</button>
               <a href="area-convivencia.html" class="btn btn-forest-outline px-4">
                 Cancelar
               </a>
@@ -145,6 +146,7 @@
               </button>
             </div>
           </form>
+          <div id="resultado" class="mt-4"></div>
         </div>
       </div>
     </main>
@@ -176,5 +178,7 @@
         }
       });
     </script>
+    <script src="js/main.js"></script>
+    <script src="js/anotacoes.js"></script>
   </body>
 </html>
