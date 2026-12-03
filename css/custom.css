@@ -1,0 +1,226 @@
+/* ============================================================
+   DIGITAL GARDENS LOGBOOK - DESIGN SYSTEM (Forest Journal)
+   Extensão e personalização sobre o Bootstrap 5.3
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+  /* Paleta de Cores Forest Journal / Stitch */
+  --dg-bg: #fbf9f2;
+  --dg-surface: #ffffff;
+  --dg-surface-muted: #f0eee6;
+  --dg-border: #c7c8b9;
+  --dg-border-subtle: #e5e3dc;
+  
+  --dg-primary: #54612e;
+  --dg-primary-hover: #414c22;
+  --dg-primary-light: #7e8c54;
+  --dg-primary-container: #dae9a9;
+  
+  --dg-text: #1b1c18;
+  --dg-text-muted: #646759;
+  --dg-text-subtle: #76786b;
+  
+  --dg-accent-pink: #ff788d;
+  --dg-accent-pink-subtle: #fff1f3;
+  --dg-accent-pink-border: #ffb2ba;
+  --dg-accent-pink-light: #ffdada;
+
+  /* Sobrescrevendo variáveis nativas do Bootstrap */
+  --bs-body-bg: var(--dg-bg);
+  --bs-body-color: var(--dg-text);
+  --bs-primary: var(--dg-primary);
+  --bs-primary-rgb: 84, 97, 46;
+  --bs-border-color: var(--dg-border-subtle);
+  --bs-font-sans-serif: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: var(--dg-bg);
+  color: var(--dg-text);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Tipografia */
+h1, h2, h3, h4, .font-serif, .navbar-brand {
+  font-family: 'Merriweather', serif;
+}
+
+.text-forest {
+  color: var(--dg-primary) !important;
+}
+
+.bg-forest {
+  background-color: var(--dg-primary) !important;
+  color: #ffffff;
+}
+
+.text-muted-custom {
+  color: var(--dg-text-muted) !important;
+}
+
+/* Navbar Personalizada */
+.navbar-custom {
+  background-color: var(--dg-bg);
+  border-bottom: 1px solid var(--dg-border-subtle);
+}
+
+.navbar-custom .navbar-brand {
+  color: var(--dg-primary);
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.navbar-custom .navbar-brand:hover {
+  color: var(--dg-primary-hover);
+}
+
+.navbar-custom .nav-link {
+  color: var(--dg-text-muted);
+  font-weight: 500;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.navbar-custom .nav-link:hover {
+  color: var(--dg-primary);
+}
+
+.navbar-custom .nav-link.active {
+  color: var(--dg-primary);
+  border-bottom-color: var(--dg-primary);
+  font-weight: 600;
+}
+
+/* Botões do Design System */
+.btn-forest {
+  background-color: var(--dg-primary);
+  border: 1px solid var(--dg-primary);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 50rem;
+  padding: 0.65rem 1.6rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-forest:hover, .btn-forest:focus {
+  background-color: var(--dg-primary-hover);
+  border-color: var(--dg-primary-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-forest-outline {
+  background-color: transparent;
+  border: 1.5px solid var(--dg-primary);
+  color: var(--dg-primary);
+  font-weight: 600;
+  border-radius: 50rem;
+  padding: 0.65rem 1.6rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-forest-outline:hover, .btn-forest-outline:focus {
+  background-color: var(--dg-primary);
+  border-color: var(--dg-primary);
+  color: #ffffff;
+}
+
+.btn-pink {
+  background-color: var(--dg-accent-pink);
+  border: 1px solid var(--dg-accent-pink);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 50rem;
+  padding: 0.75rem 1.8rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-pink:hover, .btn-pink:focus {
+  background-color: #eb6277;
+  border-color: #eb6277;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Cards e Contêineres */
+.card-dg {
+  background-color: var(--dg-surface);
+  border: 1px solid var(--dg-border-subtle);
+  border-radius: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-dg:hover {
+  border-color: var(--dg-border);
+}
+
+.card-dg-featured {
+  border: 1.5px solid var(--dg-accent-pink-border);
+  background-color: var(--dg-accent-pink-subtle);
+}
+
+/* Fundo rosa claro do protótipo original Stitch (tela de cadastro) */
+.bg-pink-light {
+  background-color: var(--dg-accent-pink-light) !important;
+}
+
+/* Formulários */
+.form-control-dg {
+  border: 1px solid var(--dg-border);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  background-color: #ffffff;
+  color: var(--dg-text);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control-dg:focus {
+  border-color: var(--dg-primary);
+  box-shadow: 0 0 0 0.25rem rgba(84, 97, 46, 0.15);
+  outline: none;
+}
+
+/* Custom Switch para Privacidade */
+.form-check-input:checked {
+  background-color: var(--dg-primary);
+  border-color: var(--dg-primary);
+}
+
+.form-check-input:focus {
+  border-color: var(--dg-primary);
+  box-shadow: 0 0 0 0.25rem rgba(84, 97, 46, 0.2);
+}
+
+/* Split screen para Login e Registro */
+.split-hero-img {
+  background-size: cover;
+  background-position: center;
+  min-height: 100%;
+}
+
+/* Footer Padronizado */
+.footer-custom {
+  background-color: var(--dg-bg);
+  border-top: 1px solid var(--dg-border-subtle);
+  margin-top: auto;
+  color: var(--dg-text-muted);
+  font-size: 0.9rem;
+}
+
+.footer-custom a {
+  color: var(--dg-text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-custom a:hover {
+  color: var(--dg-primary);
+  text-decoration: underline;
+}
