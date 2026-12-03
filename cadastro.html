@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Gardens Logbook — Cadastro</title>
+
+    <!-- Bootstrap 5.3 (Caminho Local via NPM - Sem CDN) -->
+    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css" />
+    <!-- Bootstrap Icons (Caminho Local via NPM) -->
+    <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.min.css" />
+    <!-- Estilo Customizado do Design System Forest Journal -->
+    <link rel="stylesheet" href="css/custom.css" />
+  </head>
+  <body class="d-flex flex-column min-vh-100 bg-pink-light">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top py-3">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <i class="bi bi-flower1 text-forest fs-4"></i>
+          <span>Digital Gardens Logbook</span>
+        </a>
+
+        <div class="ms-auto d-flex align-items-center gap-3">
+          <span class="text-muted-custom small d-none d-sm-inline">Já tem uma conta?</span>
+          <a href="login.html" class="btn btn-forest-outline btn-sm px-4">Entrar</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Conteúdo Principal de Cadastro -->
+    <main class="flex-grow-1 d-flex align-items-center py-5 bg-pink-light">
+      <div class="container py-lg-4">
+        <div class="row align-items-center g-5">
+          <!-- Coluna Esquerda: Apresentação da Comunidade -->
+          <div class="col-12 col-md-6 d-none d-md-flex flex-column gap-3">
+            <span class="badge bg-forest align-self-start px-3 py-2 rounded-pill fw-normal">
+              Novo Membro
+            </span>
+            <h1 class="display-5 fw-bold text-forest">Junte-se à nossa comunidade.</h1>
+            <p class="lead text-muted-custom">
+              Organize suas ideias, colabore em um ambiente convivial e mantenha um
+              registro seguro e elegante de suas descobertas com o Digital Gardens Logbook.
+            </p>
+            <div class="card-dg p-2 shadow-sm mt-3 overflow-hidden">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAT0xIkl50wSKEFzSiLipTp0_Zk0yrYhkwwXG_fSSIjBahvRKeihO-F8T_KbXumpuYRgj7CaZLvaJZwoaHR8RjAgSsG2V3N-uNDz14HRSV4FzHIm33bCkFDo7eWH-uMs2LMqQQCatFXE2OPIOZBQ1ITYFKP-jWC1w9g3Rm8h3H6m3UkA-FKvGhWr-VJ71fvistEKWHO3JGPzYOTg4zzBvBX1DsMvB7oJPfbWNvCPshjAvWeTB9xeeBYZA"
+                alt="Ambiente de trabalho luminoso com plantas naturais e café, transmitindo calma e foco"
+                class="img-fluid rounded-4 w-100"
+                style="height: 320px; object-fit: cover;"
+              />
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Formulário de Inscrição -->
+          <div class="col-12 col-md-6">
+            <div class="card-dg p-4 p-lg-5 shadow-sm">
+              <div class="text-center mb-4">
+                <h2 class="h3 fw-bold text-forest mb-2">Crie sua conta</h2>
+                <p class="text-muted-custom small">Preencha os dados abaixo para começar sua jornada.</p>
+              </div>
+
+              <form class="needs-validation" novalidate>
+                <!-- Campo Nome -->
+                <div class="mb-3">
+                  <label for="regNome" class="form-label fw-semibold">Nome Completo</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0">
+                      <i class="bi bi-person text-muted"></i>
+                    </span>
+                    <input
+                      type="text"
+                      class="form-control form-control-dg border-start-0 ps-2"
+                      id="regNome"
+                      name="nome"
+                      placeholder="Seu nome ou apelido"
+                      required
+                    />
+                    <div class="invalid-feedback">Por favor, informe seu nome.</div>
+                  </div>
+                </div>
+
+                <!-- Campo E-mail -->
+                <div class="mb-3">
+                  <label for="regEmail" class="form-label fw-semibold">E-mail</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0">
+                      <i class="bi bi-envelope text-muted"></i>
+                    </span>
+                    <input
+                      type="email"
+                      class="form-control form-control-dg border-start-0 ps-2"
+                      id="regEmail"
+                      name="email"
+                      placeholder="seu@email.com"
+                      required
+                    />
+                    <div class="invalid-feedback">Por favor, informe um endereço de e-mail válido.</div>
+                  </div>
+                </div>
+
+                <!-- Campo Senha -->
+                <div class="mb-4">
+                  <label for="regSenha" class="form-label fw-semibold">Senha</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0">
+                      <i class="bi bi-lock text-muted"></i>
+                    </span>
+                    <input
+                      type="password"
+                      class="form-control form-control-dg border-start-0 ps-2"
+                      id="regSenha"
+                      name="senha"
+                      placeholder="Mínimo 6 caracteres"
+                      minlength="6"
+                      required
+                    />
+                    <div class="invalid-feedback">A senha deve ter pelo menos 6 caracteres.</div>
+                  </div>
+                </div>
+
+                <!-- Termos e Condições -->
+                <div class="form-check mb-4">
+                  <input class="form-check-input" type="checkbox" value="" id="termosCheck" required />
+                  <label class="form-check-label text-muted-custom small" for="termosCheck">
+                    Concordo com os <a href="#" class="text-forest text-decoration-none">Termos de Uso</a> e <a href="#" class="text-forest text-decoration-none">Política de Privacidade</a>.
+                  </label>
+                  <div class="invalid-feedback">Você precisa aceitar os termos para continuar.</div>
+                </div>
+
+                <!-- Botão de Criação -->
+                <button type="submit" class="btn btn-pink w-100 py-3 d-flex align-items-center justify-content-center gap-2">
+                  <span>Criar Conta</span>
+                  <i class="bi bi-arrow-right"></i>
+                </button>
+              </form>
+
+              <div class="mt-4 text-center">
+                <p class="text-muted-custom small mb-0">
+                  Já possui uma conta ativa?
+                  <a href="login.html" class="text-forest fw-bold text-decoration-none">Faça login aqui</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="footer-custom py-4 mt-auto">
+      <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+        <div>
+          © 2026 <strong>Digital Gardens Logbook</strong>. Todos os direitos reservados.
+        </div>
+        <div class="d-flex gap-4">
+          <a href="#">Política de Privacidade</a>
+          <a href="#">Termos de Uso</a>
+          <a href="#">Contato</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap 5.3 Bundle JS (Caminho Local via NPM - Sem CDN) -->
+    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

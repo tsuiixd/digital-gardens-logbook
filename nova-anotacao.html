@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Gardens Logbook — Nova Anotação</title>
+
+    <!-- Bootstrap 5.3 (Caminho Local via NPM - Sem CDN) -->
+    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css" />
+    <!-- Bootstrap Icons (Caminho Local via NPM) -->
+    <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.min.css" />
+    <!-- Estilo Customizado do Design System Forest Journal -->
+    <link rel="stylesheet" href="css/custom.css" />
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top py-3">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <i class="bi bi-flower1 text-forest fs-4"></i>
+          <span>Digital Gardens Logbook</span>
+        </a>
+
+        <button
+          class="navbar-toggler border-0 shadow-none"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navContent"
+          aria-controls="navContent"
+          aria-expanded="false"
+          aria-label="Alternar navegação"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-lg-3">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Início</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="nova-anotacao.html">Escrever</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="area-convivencia.html">Área de Convivência</a>
+            </li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-3">
+            <div class="d-flex align-items-center gap-2">
+              <div class="rounded-circle bg-forest text-white d-flex align-items-center justify-content-center fw-bold" style="width: 38px; height: 38px;">
+                LG
+              </div>
+              <span class="small fw-semibold text-forest d-none d-sm-inline">Leandro</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Conteúdo Principal / Editor de Anotação -->
+    <main class="flex-grow-1 py-5">
+      <div class="container" style="max-width: 820px;">
+        <div class="card-dg p-4 p-md-5 shadow-sm">
+          <!-- Cabeçalho do Card -->
+          <div class="text-center mb-4 pb-2 border-bottom">
+            <h1 class="h3 fw-bold text-forest mb-1">Nova Anotação</h1>
+            <p class="text-muted-custom small mb-0">Registre seus pensamentos com segurança e tranquilidade.</p>
+          </div>
+
+          <form class="needs-validation" novalidate>
+            <!-- Data da Anotação -->
+            <div class="mb-4">
+              <label for="entryDate" class="form-label fw-semibold">
+                <i class="bi bi-calendar3 me-1 text-forest"></i> Data
+              </label>
+              <input
+                type="date"
+                class="form-control form-control-dg"
+                id="entryDate"
+                required
+              />
+              <div class="invalid-feedback">Por favor, selecione a data da anotação.</div>
+            </div>
+
+            <!-- Título da Anotação -->
+            <div class="mb-4">
+              <label for="entryTitle" class="form-label fw-semibold">
+                <i class="bi bi-type-h1 me-1 text-forest"></i> Título
+              </label>
+              <input
+                type="text"
+                class="form-control form-control-dg"
+                id="entryTitle"
+                placeholder="Um título significativo..."
+                required
+              />
+              <div class="invalid-feedback">Dê um título à sua anotação.</div>
+            </div>
+
+            <!-- Conteúdo da Anotação -->
+            <div class="mb-4">
+              <label for="entryContent" class="form-label fw-semibold">
+                <i class="bi bi-journal-text me-1 text-forest"></i> Conteúdo
+              </label>
+              <textarea
+                class="form-control form-control-dg"
+                id="entryContent"
+                rows="10"
+                placeholder="Escreva sua anotação aqui... Deixe seus pensamentos fluírem."
+                required
+              ></textarea>
+              <div class="invalid-feedback">Escreva o conteúdo da anotação.</div>
+            </div>
+
+            <!-- Switch de Privacidade -->
+            <div class="d-flex justify-content-between align-items-center py-3 px-3 rounded-3 bg-light border mb-4">
+              <div>
+                <div class="fw-semibold">Status de Privacidade</div>
+                <small class="text-muted-custom">
+                  Tornar esta anotação pública e visível na Área de Convivência.
+                </small>
+              </div>
+              <div class="form-check form-switch d-flex align-items-center gap-2 m-0">
+                <input
+                  class="form-check-input fs-5 m-0"
+                  type="checkbox"
+                  role="switch"
+                  id="privacySwitch"
+                />
+                <label class="form-check-label text-muted" for="privacySwitch" id="privacyLabel">
+                  Privada
+                </label>
+              </div>
+            </div>
+
+            <!-- Botões de Ação -->
+            <div class="d-flex justify-content-end align-items-center gap-3 pt-3 border-top">
+              <a href="area-convivencia.html" class="btn btn-forest-outline px-4">
+                Cancelar
+              </a>
+              <button type="submit" class="btn btn-forest px-5 d-flex align-items-center gap-2">
+                <i class="bi bi-check2-circle"></i>
+                <span>Salvar</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="footer-custom py-4 mt-auto">
+      <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+        <div>
+          © 2026 <strong>Digital Gardens Logbook</strong>. Todos os direitos reservados.
+        </div>
+        <div class="d-flex gap-4">
+          <a href="#">Política de Privacidade</a>
+          <a href="#">Termos de Uso</a>
+          <a href="#">Contato</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap 5.3 Bundle JS (Caminho Local via NPM - Sem CDN) -->
+    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+      // Pré-preenche o campo data com a data atual
+      document.addEventListener('DOMContentLoaded', () => {
+        const dateInput = document.getElementById('entryDate');
+        if (dateInput && !dateInput.value) {
+          const today = new Date().toISOString().split('T')[0];
+          dateInput.value = today;
+        }
+      });
+    </script>
+  </body>
+</html>

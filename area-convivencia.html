@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Gardens Logbook — Área de Convivência</title>
+
+    <!-- Bootstrap 5.3 (Caminho Local via NPM - Sem CDN) -->
+    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css" />
+    <!-- Bootstrap Icons (Caminho Local via NPM) -->
+    <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.min.css" />
+    <!-- Estilo Customizado do Design System Forest Journal -->
+    <link rel="stylesheet" href="css/custom.css" />
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top py-3">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <i class="bi bi-flower1 text-forest fs-4"></i>
+          <span>Digital Gardens Logbook</span>
+        </a>
+
+        <button
+          class="navbar-toggler border-0 shadow-none"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navContent"
+          aria-controls="navContent"
+          aria-expanded="false"
+          aria-label="Alternar navegação"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-lg-3">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Início</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="nova-anotacao.html">Escrever</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="area-convivencia.html">Área de Convivência</a>
+            </li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-3">
+            <a href="nova-anotacao.html" class="btn btn-forest btn-sm px-3 d-flex align-items-center gap-2">
+              <i class="bi bi-pencil-square"></i>
+              <span>Nova Anotação</span>
+            </a>
+            <div class="rounded-circle bg-forest text-white d-flex align-items-center justify-content-center fw-bold" style="width: 38px; height: 38px;">
+              LG
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Conteúdo Principal / Feed Comunitário -->
+    <main class="flex-grow-1 py-5">
+      <div class="container" style="max-width: 860px;">
+        <!-- Cabeçalho da Área de Convivência -->
+        <header class="text-center mb-5">
+          <span class="badge bg-forest px-3 py-2 rounded-pill fw-normal mb-2">
+            🌿 Espaço Aberto da Comunidade
+          </span>
+          <h1 class="display-6 fw-bold text-forest mb-2">Área de Convivência</h1>
+          <p class="lead text-muted-custom">
+            Um espaço compartilhado para refletir, ler e conectar-se por meio de anotações públicas.
+          </p>
+        </header>
+
+        <!-- Lista de Publicações (Feed) -->
+        <div class="d-flex flex-column gap-4">
+          <!-- Entrada 1 (Destaque Suave conforme protótipo Stitch) -->
+          <article class="card-dg card-dg-featured p-4 p-md-5 position-relative shadow-sm">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div class="d-flex align-items-center gap-3">
+                <img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtgyVxfplEXxnkt9BnJRLyIMS5wIKTcAlB6g2JfeUeupRVFhaRHgzAf8RPMUR_-IWjzQWbmJ0vevd38kffSPumlg74Xaq6shVmcWmThL1Qm6SfNr1AV1n5XEUIPowbqvg0Ubc-NnjTnwMrEDkb5FFtWkRI06CwGqSPozl__sypxY8wCPGJpvrjevm6Xq3X4Exj1Z_-lqLYWB3tIERwzF10qVegp8FJIbb4oB_JokkWTnFSdShGps0CFQ"
+                  alt="Foto de Elena R."
+                  class="rounded-circle object-fit-cover shadow-sm"
+                  width="48"
+                  height="48"
+                />
+                <div>
+                  <h6 class="mb-0 fw-bold text-forest">Elena R.</h6>
+                  <small class="text-muted-custom">12 de Out, 2024 · 4 min de leitura</small>
+                </div>
+              </div>
+              <button class="btn btn-link text-decoration-none p-0 btn-bookmark" title="Salvar publicação" aria-label="Salvar publicação">
+                <i class="bi bi-bookmark fs-5 text-muted"></i>
+              </button>
+            </div>
+
+            <h2 class="h4 fw-bold text-forest mb-3">The Quiet Productivity of Morning Walks</h2>
+            <p class="text-muted-custom mb-0 lh-lg">
+              Há uma clareza singular que só chega antes de o sol nascer por completo. Deixando o celular no balcão da cozinha, saí para o ar fresco da manhã. As ruas estavam serenas, pontuadas apenas pelo ocasional caminhão de entrega. É nesses intervalos sem interrupções que a mente finalmente desata os nós e complexidades da semana que passou.
+            </p>
+          </article>
+
+          <!-- Entrada 2 -->
+          <article class="card-dg p-4 p-md-5 shadow-sm">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div class="d-flex align-items-center gap-3">
+                <img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAx4-j12yBb0ZLbdOwPFabYByVW112XmM1sj74D8tZbooUl2whZmGwtksHaoIvgR_HQ-jfrOjwSdpGyzSkjWqmZVeJrdK229iMEEKGKe8iAgXYM5ydMKx9wkUuw8-c1vbRw7zYPoUKddx_veeUIQlaRl6V9x85LhAT6hBafjPlNHzEC_LW4WHzcv_Qfmc1JoMWLH1BwdN_G-S8_HZPYf1ciiQAcjLCYAybtZi-q3BRMVkmOnKacAVQI8w"
+                  alt="Foto de Marcus T."
+                  class="rounded-circle object-fit-cover shadow-sm"
+                  width="48"
+                  height="48"
+                />
+                <div>
+                  <h6 class="mb-0 fw-bold text-forest">Marcus T.</h6>
+                  <small class="text-muted-custom">11 de Out, 2024 · 2 min de leitura</small>
+                </div>
+              </div>
+              <button class="btn btn-link text-decoration-none p-0 btn-bookmark" title="Salvar publicação" aria-label="Salvar publicação">
+                <i class="bi bi-bookmark fs-5 text-muted"></i>
+              </button>
+            </div>
+
+            <h2 class="h4 fw-bold text-forest mb-3">Re-evaluating the 'Busy' Trap</h2>
+            <p class="text-muted-custom mb-0 lh-lg">
+              Muitas vezes tratamos o excesso de tarefas como uma medalha de honra. No entanto, ao revisar meu diário no último mês, percebi que os dias em que realizei o trabalho mais significativo foram justamente aqueles em que reservei blocos deliberados de tempo livre. O espaço em branco no calendário não é desperdício; é o alicerce que sustenta todo o resto.
+            </p>
+          </article>
+
+          <!-- Entrada 3 -->
+          <article class="card-dg p-4 p-md-5 shadow-sm">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="rounded-circle bg-forest text-white d-flex align-items-center justify-content-center fw-bold shadow-sm" style="width: 48px; height: 48px;">
+                  SJ
+                </div>
+                <div>
+                  <h6 class="mb-0 fw-bold text-forest">Sarah J.</h6>
+                  <small class="text-muted-custom">10 de Out, 2024 · 5 min de leitura</small>
+                </div>
+              </div>
+              <button class="btn btn-link text-decoration-none p-0 btn-bookmark" title="Salvar publicação" aria-label="Salvar publicação">
+                <i class="bi bi-bookmark fs-5 text-muted"></i>
+              </button>
+            </div>
+
+            <h2 class="h4 fw-bold text-forest mb-3">Cultivating Digital Gardens</h2>
+            <p class="text-muted-custom mb-0 lh-lg">
+              Diferente da natureza cronológica e passageira de um feed de redes sociais, um jardim digital é topográfico. Você passeia por ele, planta sementes de ideias, retorna com novos insights e as vê florescerem ao longo dos anos. Essa dinâmica transforma a escrita diária em conhecimento duradouro e com propósito.
+            </p>
+          </article>
+        </div>
+
+        <!-- Botão Carregar Mais -->
+        <div class="text-center mt-5">
+          <button class="btn btn-forest-outline px-4 py-2 d-inline-flex align-items-center gap-2">
+            <i class="bi bi-arrow-clockwise"></i>
+            <span>Carregar mais reflexões</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="footer-custom py-4 mt-auto">
+      <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+        <div>
+          © 2026 <strong>Digital Gardens Logbook</strong>. Todos os direitos reservados.
+        </div>
+        <div class="d-flex gap-4">
+          <a href="#">Política de Privacidade</a>
+          <a href="#">Termos de Uso</a>
+          <a href="#">Contato</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap 5.3 Bundle JS (Caminho Local via NPM - Sem CDN) -->
+    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Gardens Logbook — Início</title>
+
+    <!-- Bootstrap 5.3 (Caminho Local via NPM - Sem CDN) -->
+    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css" />
+    <!-- Bootstrap Icons (Caminho Local via NPM) -->
+    <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.min.css" />
+    <!-- Estilo Customizado do Design System Forest Journal -->
+    <link rel="stylesheet" href="css/custom.css" />
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top py-3">
+      <div class="container">
+        <a class="navbar-brand d-flex items-center gap-2" href="index.html">
+          <i class="bi bi-flower1 text-forest fs-4"></i>
+          <span>Digital Gardens Logbook</span>
+        </a>
+
+        <button
+          class="navbar-toggler border-0 shadow-none"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarContent"
+          aria-controls="navbarContent"
+          aria-expanded="false"
+          aria-label="Alternar navegação"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-lg-3">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="index.html">Início</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="nova-anotacao.html">Escrever</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="area-convivencia.html">Área de Convivência</a>
+            </li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+            <a href="login.html" class="btn btn-forest-outline btn-sm px-4">Entrar</a>
+            <a href="cadastro.html" class="btn btn-forest btn-sm px-4">Criar Conta</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Conteúdo Principal / Hero Section -->
+    <main class="flex-grow-1 d-flex align-items-center py-5">
+      <div class="container py-lg-4">
+        <div class="row align-items-center g-5">
+          <!-- Coluna de Texto / Chamada -->
+          <div class="col-12 col-lg-6">
+            <span class="badge bg-forest mb-3 px-3 py-2 rounded-pill fw-normal">
+              🌿 Diário de Bordo Pessoal & Comunitário
+            </span>
+            <h1 class="display-4 fw-bold text-forest mb-3">Mindful Reflection</h1>
+            <p class="lead text-muted-custom mb-4 pe-lg-4">
+              Seu espaço seguro e sereno para registrar pensamentos, cultivar ideias e
+              evoluir com clareza. Um diário moderno projetado para reflexão pessoal e
+              conexão consciente.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="cadastro.html" class="btn btn-forest btn-lg">
+                Criar Conta Gratuita
+                <i class="bi bi-arrow-right ms-2"></i>
+              </a>
+              <a href="login.html" class="btn btn-forest-outline btn-lg">
+                Já tenho conta
+              </a>
+            </div>
+            
+            <div class="row mt-5 pt-3 border-top g-3">
+              <div class="col-4">
+                <h5 class="fw-bold text-forest mb-0">100%</h5>
+                <small class="text-muted-custom">Privado e Seguro</small>
+              </div>
+              <div class="col-4">
+                <h5 class="fw-bold text-forest mb-0">Convivial</h5>
+                <small class="text-muted-custom">Área Compartilhada</small>
+              </div>
+              <div class="col-4">
+                <h5 class="fw-bold text-forest mb-0">Tempo</h5>
+                <small class="text-muted-custom">Integração Climática</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna da Imagem Visual -->
+          <div class="col-12 col-lg-6">
+            <div class="card-dg p-2 shadow-sm">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqqQ3ZcU87yl7D4NJy5usYLjNXftOI3bw73GxXe9Jjy2LPoNk4YIrUX6MfQL-fVLGxzKwKImBr3U71fSho3YfAwFfc_LL1IozKoDKA8Ho35UC-0laQmc0mSic5rB_Dq3ZizA02q-IdRDcQNHdbuJolsUHZGsRFWd8d600pAYoM_5RN1Sob1L7g5HoKk7L8KHrPylZXWqWkm5pv2g4wCB0BWt9_TTx8pYcwTItUbVV4e_Q_ziN1i8Ps0w"
+                alt="Caderno minimalista com planta suculenta sobre mesa clean, representando clareza e reflexão"
+                class="img-fluid rounded-4 w-100"
+                style="height: 480px; object-fit: cover;"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="footer-custom py-4 mt-auto">
+      <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+        <div>
+          © 2026 <strong>Digital Gardens Logbook</strong>. Todos os direitos reservados.
+        </div>
+        <div class="d-flex gap-4">
+          <a href="#">Política de Privacidade</a>
+          <a href="#">Termos de Uso</a>
+          <a href="#">Contato</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap 5.3 Bundle JS (Caminho Local via NPM - Sem CDN) -->
+    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

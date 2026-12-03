@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Gardens Logbook — Login</title>
+
+    <!-- Bootstrap 5.3 (Caminho Local via NPM - Sem CDN) -->
+    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css" />
+    <!-- Bootstrap Icons (Caminho Local via NPM) -->
+    <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.min.css" />
+    <!-- Estilo Customizado do Design System Forest Journal -->
+    <link rel="stylesheet" href="css/custom.css" />
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <div class="container-fluid p-0 d-flex flex-column min-vh-100">
+      <div class="row g-0 flex-grow-1">
+        <!-- Coluna da Esquerda: Imagem Conceitual Botânica (Oculta em Mobile) -->
+        <div class="col-md-6 d-none d-md-block position-relative bg-light">
+          <div
+            class="w-100 h-100 split-hero-img"
+            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA0aNBCCW6wPDEFqJe6YLKN-xcIXrrGAI2nUmM4bj2p8ZDsUUyzaOR0i51prcCWYpaallbuUElUjv61l9DhrpNeRG4-lZ-xUC25pkYG1R2G8IODU5op7hmAI_m6taYgKmE_GE5wgWwmA7u_dFrBDgdKeQ4EoqM955rK_ygUoQqFIYaKOzl0vwHscC2KUTHXDchs84XYUyY9TmUoAsVrhjXg-ELqT7YUVzBv944XXuyT8KO8A7kwE7zlYA'); min-height: 100vh;"
+            role="img"
+            aria-label="Arranjo botânico moderno com luz natural difusa em ambiente minimalista"
+          ></div>
+          <div class="position-absolute bottom-0 start-0 p-5 text-white" style="background: linear-gradient(to top, rgba(0,0,0,0.6), transparent); width: 100%;">
+            <h3 class="fw-bold">Cultive seus pensamentos</h3>
+            <p class="mb-0 text-white-50">Um refúgio digital seguro para suas memórias e reflexões diárias.</p>
+          </div>
+        </div>
+
+        <!-- Coluna da Direita: Formulário de Login -->
+        <div class="col-12 col-md-6 d-flex flex-column justify-content-between p-4 p-lg-5">
+          <!-- Topo com link de volta -->
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <a href="index.html" class="text-decoration-none text-muted-custom d-flex align-items-center gap-2">
+              <i class="bi bi-arrow-left"></i>
+              <span>Voltar ao Início</span>
+            </a>
+            <span class="badge bg-light text-forest border px-3 py-2 rounded-pill">Acesso Seguro</span>
+          </div>
+
+          <!-- Conteúdo Centralizado do Form -->
+          <div class="mx-auto w-100" style="max-width: 440px;">
+            <div class="text-center mb-4">
+              <a href="index.html" class="d-inline-flex align-items-center gap-2 text-decoration-none mb-2">
+                <i class="bi bi-flower1 text-forest fs-2"></i>
+                <h1 class="h3 fw-bold text-forest mb-0">Digital Gardens Logbook</h1>
+              </a>
+              <p class="text-muted-custom">Bem-vindo(a) de volta à sua área de convivência.</p>
+            </div>
+
+            <!-- Card do Formulário -->
+            <div class="card-dg p-4 p-md-5 shadow-sm">
+              <form class="needs-validation" novalidate>
+                <!-- Campo E-mail -->
+                <div class="mb-3">
+                  <label for="loginEmail" class="form-label fw-semibold">Endereço de E-mail</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0">
+                      <i class="bi bi-envelope text-muted"></i>
+                    </span>
+                    <input
+                      type="email"
+                      class="form-control form-control-dg border-start-0 ps-2"
+                      id="loginEmail"
+                      placeholder="nome@exemplo.com"
+                      required
+                    />
+                    <div class="invalid-feedback">Por favor, insira um e-mail válido.</div>
+                  </div>
+                </div>
+
+                <!-- Campo Senha -->
+                <div class="mb-4">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <label for="loginPassword" class="form-label fw-semibold mb-0">Senha</label>
+                    <a href="#" class="small text-forest text-decoration-none">Esqueci minha senha</a>
+                  </div>
+                  <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0">
+                      <i class="bi bi-lock text-muted"></i>
+                    </span>
+                    <input
+                      type="password"
+                      class="form-control form-control-dg border-start-0 ps-2"
+                      id="loginPassword"
+                      placeholder="••••••••"
+                      required
+                    />
+                    <div class="invalid-feedback">Por favor, informe sua senha.</div>
+                  </div>
+                </div>
+
+                <!-- Botão Entrar -->
+                <button type="submit" class="btn btn-forest w-100 py-3 d-flex align-items-center justify-content-center gap-2">
+                  <span>Entrar</span>
+                  <i class="bi bi-arrow-right"></i>
+                </button>
+              </form>
+
+              <!-- Divisor -->
+              <div class="d-flex align-items-center my-4">
+                <hr class="flex-grow-1 my-0" />
+                <span class="px-3 text-uppercase text-muted-custom small">ou</span>
+                <hr class="flex-grow-1 my-0" />
+              </div>
+
+              <!-- Criar Conta -->
+              <a href="cadastro.html" class="btn btn-forest-outline w-100 py-2 text-center d-block">
+                Criar uma nova conta
+              </a>
+            </div>
+          </div>
+
+          <!-- Rodapé simples -->
+          <footer class="text-center text-muted-custom small mt-auto py-3">
+            © 2026 Digital Gardens Logbook. Todos os direitos reservados.
+          </footer>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap 5.3 Bundle JS (Caminho Local via NPM - Sem CDN) -->
+    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
