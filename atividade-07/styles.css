@@ -1,0 +1,26 @@
+/* ============================================================
+   Passo 6 — Personalização de cores
+   Sobrescrevo as variáveis globais do Bootstrap no :root, em vez
+   de editar os arquivos do framework dentro de node_modules.
+   Paleta inspirada no tema do projeto Digital Gardens Logbook.
+   ============================================================ */
+:root {
+  --bs-primary: #2e7d32; /* verde folha — cor primária */
+  --bs-primary-rgb: 46, 125, 50; /* mesma cor em formato RGB */
+  --bs-secondary: #7cb342; /* verde broto — cor secundária */
+  --bs-secondary-rgb: 124, 179, 66;
+}
+
+/* Classe personalizada usada no card, consumindo a variável secundária */
+.custom-card {
+  background-color: var(--bs-secondary);
+  color: white; /* texto claro para contraste */
+  padding: 1rem;
+  border-radius: 0.25rem;
+}
+
+/* O título do card usa .text-primary, que lê --bs-primary automaticamente.
+   Como o fundo do card é verde, clareio o tom para garantir legibilidade. */
+.custom-card .card-title {
+  color: #e8f5e9 !important;
+}

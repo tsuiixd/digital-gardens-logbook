@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atividade 07 — Explorando o Bootstrap</title>
+
+    <!-- CSS do Bootstrap instalado via NPM -->
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.min.css" />
+    <!-- Bootstrap Icons (Passo 9) -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+    />
+    <!-- Meu CSS personalizado: precisa vir DEPOIS do Bootstrap (Passo 6) -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container py-4">
+      <h1 class="mb-4">Atividade 07 — Explorando o Bootstrap</h1>
+
+      <!-- ============================================================
+           PRIMEIRA LINHA: três colunas com largura automática (.col)
+           ============================================================ -->
+      <div class="row g-3 mb-3">
+        <!-- Coluna 1: botão que abre o modal (Passos 3 e 4) -->
+        <div class="col text-bg-info p-3">
+          <p class="mb-2">Primeira Coluna</p>
+          <button
+            class="btn btn-primary"
+            data-bs-toggle="modal"
+            data-bs-target="#exampleModal"
+          >
+            Abrir Modal
+          </button>
+        </div>
+
+        <!-- Coluna 2: card responsivo personalizado (Passos 5, 6 e 7) -->
+        <div class="col">
+          <div class="card custom-card">
+            <img
+              src="https://placehold.co/150x100"
+              class="card-img-top img-fluid"
+              alt="Imagem ilustrativa do card"
+            />
+            <div class="card-body">
+              <h5 class="card-title text-primary text-uppercase fw-bold">
+                Jardim Digital
+              </h5>
+              <p class="card-text fs-5 text-decoration-underline">
+                Cada anotação é uma semente que você planta no seu diário.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna 3: oculta em XS e SM, com 5 botões em flexbox (Passo 8) -->
+        <div class="col d-none d-md-block text-bg-warning p-3">
+          <p class="mb-2">Terceira Coluna (oculta em XS e SM)</p>
+          <div class="d-flex justify-content-between">
+            <button class="btn btn-sm btn-success">Botão 1</button>
+            <button class="btn btn-sm btn-danger">Botão 2</button>
+            <button class="btn btn-sm btn-warning btn-outline-dark">Botão 3</button>
+            <button class="btn btn-sm btn-info">Botão 4</button>
+            <button class="btn btn-sm btn-dark">Botão 5</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           SEGUNDA LINHA: coluna única (.col-12) com ícones (Passo 9)
+           ============================================================ -->
+      <div class="row mb-3">
+        <div class="col-12 text-bg-secondary p-3 d-flex gap-3 fs-3">
+          <i class="bi bi-flower1"></i>
+          <i class="bi bi-journal-text"></i>
+          <i class="bi bi-pencil-square"></i>
+          <i class="bi bi-people"></i>
+          <i class="bi bi-calendar-heart"></i>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           TERCEIRA LINHA: tamanhos fixos, offset e order
+           ============================================================ -->
+      <div class="row g-3">
+        <div class="col-md-4 offset-md-2 text-bg-info p-3">Coluna com Offset</div>
+        <div class="col-md-4 order-md-3 text-bg-danger p-3">Coluna com Ordem 3</div>
+        <div class="col-md-4 order-md-1 text-bg-warning p-3">Coluna com Ordem 1</div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         MODAL (Passo 4)
+         ============================================================ -->
+    <div
+      class="modal fade"
+      id="exampleModal"
+      tabindex="-1"
+      aria-labelledby="exampleModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">Sobre esta atividade</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Fechar"
+            ></button>
+          </div>
+          <div class="modal-body">
+            Este modal foi criado com os componentes JavaScript do próprio Bootstrap,
+            sem nenhuma linha de código extra.
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+              Fechar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS do Bootstrap (inclui o Popper) instalado via NPM -->
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
