@@ -9,6 +9,13 @@ class Anotacao {
 }
 
 const CHAVE = 'listaAnotacoes';
+const API_URL = 'http://localhost:3000/anotacoes';
+const divMensagem = document.querySelector('#mensagem');
+
+function mostrarMensagem(texto, tipo) {
+  divMensagem.className = 'alert alert-' + tipo + ' mt-4';
+  divMensagem.textContent = texto;
+}
 const formAnotacao = document.querySelector('form');
 const divResultado = document.querySelector('#resultado');
 
@@ -56,10 +63,10 @@ function exibirAnotacoes() {
   });
 }
 
-formAnotacao.addEventListener('submit', function (event) {
+formAnotacao.addEventListener('submit', async function (event) {
   event.preventDefault();
   if (!formAnotacao.checkValidity()) {
-    return; // só salva se o formulário estiver válido
+    return;
   }
 
   const anotacao = new Anotacao(
@@ -69,8 +76,26 @@ formAnotacao.addEventListener('submit', function (event) {
     !document.querySelector('#privacySwitch').checked
   );
 
+  // 1) salva no navegador
   salvarAnotacao(anotacao);
   exibirAnotacoes();
+
+  // 2) envia para o servidor
+  try {
+    const resposta = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(anotacao)
+    });
+
+    if (!resposta.ok) {
+      throw new Error('Servidor respondeu ' + resposta.status);
+    }
+
+    mostrarMensagem('Anotação salva no navegador e no servidor!', 'success');
+  } catch (erro) {
+    mostrarMensagem('Salva no navegador, mas o servidor não respondeu. O JSON Server está rodando?', 'warning');
+  }
 
   document.querySelector('#entryTitle').value = '';
   document.querySelector('#entryContent').value = '';
