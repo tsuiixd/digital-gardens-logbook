@@ -224,3 +224,7 @@ h1, h2, h3, h4, .font-serif, .navbar-brand {
   color: var(--dg-primary);
   text-decoration: underline;
 }
+
+.erro { color: #c0392b; font-size: 0.875rem; display: block; margin-top: 0.25rem; }
+.form-control-dg.invalido { border-color: #c0392b; }
+.form-control-dg:valid:not(:placeholder-shown) { border-color: #2e7d32; }

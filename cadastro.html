@@ -60,7 +60,7 @@
                 <p class="text-muted-custom small">Preencha os dados abaixo para começar sua jornada.</p>
               </div>
 
-              <form class="needs-validation" novalidate>
+              <form novalidate>
                 <!-- Campo Nome -->
                 <div class="mb-3">
                   <label for="regNome" class="form-label fw-semibold">Nome Completo</label>
@@ -75,9 +75,12 @@
                       name="nome"
                       placeholder="Seu nome ou apelido"
                       required
+                      minlength="3"
+                      maxlength="60"
+                      pattern="[A-Za-zÀ-ÿ\s]+"
                     />
-                    <div class="invalid-feedback">Por favor, informe seu nome.</div>
                   </div>
+                  <span class="erro" id="erroNome"></span>
                 </div>
 
                 <!-- Campo E-mail -->
@@ -94,9 +97,10 @@
                       name="email"
                       placeholder="seu@email.com"
                       required
+                      pattern="[^@\s]+@[^@\s]+\.[a-z]{2,}"
                     />
-                    <div class="invalid-feedback">Por favor, informe um endereço de e-mail válido.</div>
                   </div>
+                  <span class="erro" id="erroEmail"></span>
                 </div>
 
                 <!-- Campo Senha -->
@@ -112,11 +116,12 @@
                       id="regSenha"
                       name="senha"
                       placeholder="Mínimo 6 caracteres"
-                      minlength="6"
                       required
+                      minlength="6"
+                      pattern="(?=.*[A-Za-z])(?=.*\d).{6,}"
                     />
-                    <div class="invalid-feedback">A senha deve ter pelo menos 6 caracteres.</div>
                   </div>
+                  <span class="erro" id="erroSenha"></span>
                 </div>
 
                 <!-- Termos e Condições -->
@@ -125,7 +130,7 @@
                   <label class="form-check-label text-muted-custom small" for="termosCheck">
                     Concordo com os <a href="#" class="text-forest text-decoration-none">Termos de Uso</a> e <a href="#" class="text-forest text-decoration-none">Política de Privacidade</a>.
                   </label>
-                  <div class="invalid-feedback">Você precisa aceitar os termos para continuar.</div>
+                  <span class="erro d-block" id="erroTermos"></span>
                 </div>
 
                 <!-- Botão de Criação -->
@@ -133,14 +138,9 @@
                   <span>Criar Conta</span>
                   <i class="bi bi-arrow-right"></i>
                 </button>
-              </form>
 
-              <div class="mt-4 text-center">
-                <p class="text-muted-custom small mb-0">
-                  Já possui uma conta ativa?
-                  <a href="login.html" class="text-forest fw-bold text-decoration-none">Faça login aqui</a>
-                </p>
-              </div>
+                <div id="resultado" class="mt-3 text-center fw-semibold text-forest"></div>
+              </form>
             </div>
           </div>
         </div>
@@ -164,5 +164,6 @@
     <!-- Bootstrap 5.3 Bundle JS (Caminho Local via NPM - Sem CDN) -->
     <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/validacao.js"></script>
   </body>
 </html>
