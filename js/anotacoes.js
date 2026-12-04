@@ -1,6 +1,6 @@
-// A entidade do projeto: uma anotação do diário
 class Anotacao {
   constructor(data, titulo, conteudo, privada) {
+    this.id = Date.now(); // identificador simples e único
     this.data = data;
     this.titulo = titulo;
     this.conteudo = conteudo;
@@ -8,46 +8,86 @@ class Anotacao {
   }
 }
 
+const CHAVE = 'listaAnotacoes';
 const formAnotacao = document.querySelector('form');
 const divResultado = document.querySelector('#resultado');
 
-formAnotacao.addEventListener('submit', function (event) {
-  event.preventDefault(); // impede o recarregamento da página
+function lerAnotacoes() {
+  return JSON.parse(localStorage.getItem(CHAVE)) || [];
+}
 
-  // O form tem "novalidate", então o navegador não barra campos vazios.
-  // Por isso a checagem é feita aqui.
-  if (!formAnotacao.checkValidity()) {
+function salvarAnotacao(anotacao) {
+  const lista = lerAnotacoes();
+  lista.push(anotacao);
+  localStorage.setItem(CHAVE, JSON.stringify(lista));
+}
+
+function exibirAnotacoes() {
+  const lista = lerAnotacoes();
+  divResultado.innerHTML = '';
+
+  if (lista.length === 0) {
+    divResultado.textContent = 'Nenhuma anotação salva ainda.';
     return;
   }
 
-  const data = document.querySelector('#entryDate').value;
-  const titulo = document.querySelector('#entryTitle').value;
-  const conteudo = document.querySelector('#entryContent').value;
-  const privada = !document.querySelector('#privacySwitch').checked;
+  const titulo = document.createElement('h3');
+  titulo.className = 'h5 text-forest';
+  titulo.textContent = 'Minhas anotações';
+  divResultado.appendChild(titulo);
 
-  const anotacao = new Anotacao(data, titulo, conteudo, privada);
+  lista.forEach(function (a) {
+    const card = document.createElement('div');
+    card.className = 'border rounded-3 p-3 mb-3 bg-white';
 
-  divResultado.innerHTML = `
-    <h3 class="h5 text-forest">Anotação salva:</h3>
-    <p><strong>Data:</strong> ${anotacao.data}</p>
-    <p><strong>Título:</strong> ${anotacao.titulo}</p>
-    <p><strong>Conteúdo:</strong> ${anotacao.conteudo}</p>
-    <p><strong>Privacidade:</strong> ${anotacao.privada ? 'Privada' : 'Pública'}</p>
-  `;
+    const cab = document.createElement('strong');
+    cab.textContent = a.titulo + ' (' + (a.privada ? 'Privada' : 'Pública') + ')';
+
+    const dt = document.createElement('div');
+    dt.className = 'small text-muted-custom';
+    dt.textContent = a.data;
+
+    const texto = document.createElement('p');
+    texto.className = 'mb-0 mt-2';
+    texto.textContent = a.conteudo;
+
+    card.append(cab, dt, texto);
+    divResultado.appendChild(card);
+  });
+}
+
+formAnotacao.addEventListener('submit', function (event) {
+  event.preventDefault();
+  if (!formAnotacao.checkValidity()) {
+    return; // só salva se o formulário estiver válido
+  }
+
+  const anotacao = new Anotacao(
+    document.querySelector('#entryDate').value,
+    document.querySelector('#entryTitle').value,
+    document.querySelector('#entryContent').value,
+    !document.querySelector('#privacySwitch').checked
+  );
+
+  salvarAnotacao(anotacao);
+  exibirAnotacoes();
+
+  document.querySelector('#entryTitle').value = '';
+  document.querySelector('#entryContent').value = '';
+  formAnotacao.classList.remove('was-validated');
 });
 
-const btnLimpar = document.querySelector('#limpar');
-
-btnLimpar.addEventListener('click', function () {
-  const campos = document.querySelectorAll('input, textarea');
-  campos.forEach(function (campo) {
+document.querySelector('#limpar').addEventListener('click', function () {
+  document.querySelectorAll('input, textarea').forEach(function (campo) {
     if (campo.type === 'checkbox') {
       campo.checked = false;
-      campo.dispatchEvent(new Event('change')); // atualiza o texto "Privada/Pública"
+      campo.dispatchEvent(new Event('change'));
     } else {
       campo.value = '';
     }
   });
   formAnotacao.classList.remove('was-validated');
-  divResultado.innerHTML = '';
 });
+
+// Ao abrir a página, mostra o que já está salvo
+document.addEventListener('DOMContentLoaded', exibirAnotacoes);
