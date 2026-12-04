@@ -103,6 +103,26 @@
                   <span class="erro" id="erroEmail"></span>
                 </div>
 
+                <!-- Campo Telefone -->
+                <div class="mb-3">
+                  <label for="regTelefone" class="form-label fw-semibold">Telefone</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0">
+                      <i class="bi bi-telephone text-muted"></i>
+                    </span>
+                    <input
+                      type="text"
+                      class="form-control form-control-dg border-start-0 ps-2"
+                      id="regTelefone"
+                      name="telefone"
+                      placeholder="(42) 91234-5678"
+                      required
+                      pattern="\(\d{2}\) \d{5}-\d{4}"
+                    />
+                  </div>
+                  <span class="erro" id="erroTelefone"></span>
+                </div>
+
                 <!-- Campo Senha -->
                 <div class="mb-4">
                   <label for="regSenha" class="form-label fw-semibold">Senha</label>
@@ -163,7 +183,10 @@
 
     <!-- Bootstrap 5.3 Bundle JS (Caminho Local via NPM - Sem CDN) -->
     <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="node_modules/jquery/dist/jquery.min.js"></script>
+    <script src="node_modules/jquery-mask-plugin/dist/jquery.mask.min.js"></script>
     <script src="js/main.js"></script>
     <script src="js/validacao.js"></script>
+    <script src="js/efeitos.js"></script>
   </body>
 </html>

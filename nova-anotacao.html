@@ -167,18 +167,10 @@
 
     <!-- Bootstrap 5.3 Bundle JS (Caminho Local via NPM - Sem CDN) -->
     <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/main.js"></script>
-    <script>
-      // Pré-preenche o campo data com a data atual
-      document.addEventListener('DOMContentLoaded', () => {
-        const dateInput = document.getElementById('entryDate');
-        if (dateInput && !dateInput.value) {
-          const today = new Date().toISOString().split('T')[0];
-          dateInput.value = today;
-        }
-      });
-    </script>
+    <script src="node_modules/jquery/dist/jquery.min.js"></script>
+    <script src="node_modules/jquery-mask-plugin/dist/jquery.mask.min.js"></script>
     <script src="js/main.js"></script>
     <script src="js/anotacoes.js"></script>
+    <script src="js/efeitos.js"></script>
   </body>
 </html>

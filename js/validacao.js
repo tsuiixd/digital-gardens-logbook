@@ -20,6 +20,13 @@ const campos = [
     }
   },
   {
+    input: '#regTelefone', erro: '#erroTelefone',
+    msgs: {
+      valueMissing: 'Informe seu telefone.',
+      patternMismatch: 'Use o formato (42) 91234-5678.'
+    }
+  },
+  {
     input: '#regSenha', erro: '#erroSenha',
     msgs: {
       valueMissing: 'Crie uma senha.',
