@@ -146,6 +146,15 @@
               </button>
             </div>
           </form>
+          <!-- Clima do dia (API pública Open-Meteo) -->
+          <div class="mt-4 pt-4 border-top">
+            <h2 class="h5 text-forest">Como está o tempo hoje?</h2>
+            <div class="input-group mb-3">
+              <input type="text" id="cidade" class="form-control form-control-dg" placeholder="Digite uma cidade (ex: Guarapuava)" />
+              <button type="button" id="buscarClima" class="btn btn-forest">Buscar</button>
+            </div>
+            <div id="clima" aria-live="polite"></div>
+          </div>
           <div id="mensagem" class="mt-4"></div>
           <div id="resultado" class="mt-4"></div>
         </div>
@@ -172,6 +181,7 @@
     <script src="node_modules/jquery-mask-plugin/dist/jquery.mask.min.js"></script>
     <script src="js/main.js"></script>
     <script src="js/anotacoes.js"></script>
+    <script src="js/clima.js"></script>
     <script src="js/efeitos.js"></script>
   </body>
 </html>
