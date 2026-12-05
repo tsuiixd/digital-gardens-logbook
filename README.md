@@ -29,8 +29,11 @@ Para entender as regras de negócio, o escopo e a arquitetura técnica da aplica
 
 **Framework CSS - Bootstrap v5.3.8:** escolhido pelo sistema de grid de 12 colunas com breakpoints prontos, que atende diretamente ao requisito de layout responsivo mobile e desktop. Traz os componentes já previstos no protótipo (navbar, cards, formulários e modais) e inclui o JavaScript dos componentes interativos no próprio bundle, sem depender de bibliotecas externas como o jQuery. O repositório oficial é ativo e mantido, e a licença MIT é compatível com projetos de código aberto.
 
-**API Pública — Open-Meteo:** utilizada para buscar as condições climáticas do dia e associá-las às anotações do usuário, enriquecendo cada registro com o contexto do momento em que foi escrito. Foi escolhida por ser gratuita e não exigir chave de autenticação, o que simplifica o consumo no front-end; por ter CORS habilitado, permitindo requisições diretas do navegador sem proxy; e por ser um serviço ativo, com documentação clara e histórico de disponibilidade confiável.
+**API Pública — Open-Meteo:** na tela Nova Anotação, o usuário digita uma cidade; o sistema obtém as coordenadas (Geocoding API) e o tempo atual (Forecast API) com `fetch`, e exibe temperatura, condição e vento. Trata cidade não encontrada e falha de rede. Escolhida por ser gratuita, sem chave e com CORS liberado.
 
+**jQuery e jQuery Mask Plugin:** animação `fadeIn` na lista de anotações e máscara de telefone no cadastro.
+
+**JSON Server (API fake):** simula o back-end. As anotações são enviadas por `POST` (`fetch` com `async/await`) para o `db.json`, além de ficarem no `localStorage`.
 ---
 
 # 📖 Checklist | Indicadores de Desempenho (ID) dos Resultados de Aprendizagem (RA)
@@ -50,10 +53,10 @@ Para entender as regras de negócio, o escopo e a arquitetura técnica da aplica
 
 ## RA2 - Realizar tratamento de formulários e aplicar validações customizadas no lado cliente
 
-- [ ] **ID 11** - Implementa **validação HTML nativa** (campos obrigatórios, tipos, limites de caracteres) com mensagens de erro/sucesso no lado cliente.
-- [ ] **ID 12** - Aplica **expressões regulares (REGEX)** para validações customizadas (e-mail, telefone, datas, etc.).
-- [ ] **ID 13** - Utiliza elementos de seleção em formulários (**checkbox, radio, select**) para coleta de dados.
-- [ ] **ID 14** - Implementa leitura e escrita no **Web Storage** (`localStorage`/`sessionStorage`) para persistir dados localmente.
+- [x] **ID 11** - Implementa **validação HTML nativa** (campos obrigatórios, tipos, limites de caracteres) com mensagens de erro/sucesso no lado cliente.
+- [x] **ID 12** - Aplica **expressões regulares (REGEX)** para validações customizadas (e-mail, telefone, datas, etc.).
+- [x] **ID 13** - Utiliza elementos de seleção em formulários (**checkbox, radio, select**) para coleta de dados.
+- [x] **ID 14** - Implementa leitura e escrita no **Web Storage** (`localStorage`/`sessionStorage`) para persistir dados localmente.
 
 ## RA3 - Aplicar ferramentas para otimização do processo de desenvolvimento web
 
@@ -61,19 +64,27 @@ Para entender as regras de negócio, o escopo e a arquitetura técnica da aplica
 - [x] **ID 16** - Utiliza **boas práticas de versionamento** no Git/GitHub (branch `main` ou branches específicos, uso de `.gitignore`).
 - [x] **ID 17** - Mantém um **README.md** padronizado, conforme template da disciplina, com checklist preenchido.
 - [ ] **ID 18** - Organiza arquivos do projeto de forma modular, seguindo padrão de exemplo fornecido.
-- [x] **ID 19** - Configura **linters e formatadores** (ESLint, Prettier) para manter qualidade e padronização do código.
+- [ ] **ID 19** - Configura **linters e formatadores** (ESLint, Prettier) para manter qualidade e padronização do código.
 
 ## RA4 - Aplicar bibliotecas de funções e componentes em JavaScript para aprimorar a interatividade de páginas web
 
-- [ ] **ID 20** - Utiliza **jQuery** para manipulação do DOM e interatividade (eventos, animações, manipulação de elementos).
-- [ ] **ID 21** - Integra e configura um **plugin jQuery** relevante (ex.: jQuery Mask Plugin) ou outra biblioteca de funções.
+- [x] **ID 20** - Utiliza **jQuery** para manipulação do DOM e interatividade (eventos, animações, manipulação de elementos).
+- [x] **ID 21** - Integra e configura um **plugin jQuery** relevante (ex.: jQuery Mask Plugin) ou outra biblioteca de funções.
 
 ## RA5 - Efetuar requisições assíncronas para uma API fake e APIs públicas, permitindo a obtenção e manipulação de dados dinamicamente
 
-- [ ] **ID 24** - Realiza requisições assíncronas para **APIs públicas reais** (OpenWeather, ViaCEP etc.), exibindo os dados e tratando erros.
-- [ ] **ID 22** - Realiza requisições assíncronas para uma **API fake** (ex.: JSON Server) para persistir dados de um formulário.
+- [x] **ID 24** - Realiza requisições assíncronas para **APIs públicas reais** (OpenWeather, ViaCEP etc.), exibindo os dados e tratando erros.
+- [x] **ID 22** - Realiza requisições assíncronas para uma **API fake** (ex.: JSON Server) para persistir dados de um formulário.
 - [ ] **ID 23** - Realiza requisições assíncronas para uma **API fake** para exibir dados na página.
 
 ---
+
+## ▶️ Como executar
+
+    git clone https://github.com/tsuiixd/digital-gardens-logbook.git
+    cd digital-gardens-logbook
+    npm install
+    npm run api        # terminal 1: JSON Server em http://localhost:3000
+    # terminal 2: abrir o index.html com o Live Server
 
 **Digital Gardens Logbook — Registre seus pensamentos, compartilhe experiências.**
