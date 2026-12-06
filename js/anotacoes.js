@@ -29,9 +29,20 @@ function salvarAnotacao(anotacao) {
   localStorage.setItem(CHAVE, JSON.stringify(lista));
 }
 
-function exibirAnotacoes() {
-  const lista = lerAnotacoes();
+async function exibirAnotacoes() {
   divResultado.innerHTML = '';
+  let lista;
+
+  try {
+    const resposta = await fetch(API_URL);
+    if (!resposta.ok) {
+      throw new Error('Servidor respondeu ' + resposta.status);
+    }
+    lista = await resposta.json();
+  } catch (erro) {
+    divResultado.textContent = 'Não foi possível carregar as anotações do servidor. O JSON Server está rodando?';
+    return;
+  }
 
   if (lista.length === 0) {
     divResultado.textContent = 'Nenhuma anotação salva ainda.';
@@ -78,7 +89,6 @@ formAnotacao.addEventListener('submit', async function (event) {
 
   // 1) salva no navegador
   salvarAnotacao(anotacao);
-  exibirAnotacoes();
 
   // 2) envia para o servidor
   try {
@@ -93,6 +103,7 @@ formAnotacao.addEventListener('submit', async function (event) {
     }
 
     mostrarMensagem('Anotação salva no navegador e no servidor!', 'success');
+    await exibirAnotacoes();
   } catch (erro) {
     mostrarMensagem('Salva no navegador, mas o servidor não respondeu. O JSON Server está rodando?', 'warning');
   }
