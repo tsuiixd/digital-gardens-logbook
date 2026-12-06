@@ -27,6 +27,27 @@
       "titulo": "teste",
       "conteudo": "teste teste teste",
       "privada": false
+    },
+    {
+      "id": 1796579924564,
+      "data": "2026-12-06",
+      "titulo": "Bom dia",
+      "conteudo": "O sol já nasceu lá na fazendinha",
+      "privada": false
+    },
+    {
+      "id": 1796581059255,
+      "data": "2026-12-06",
+      "titulo": "teste 2",
+      "conteudo": "teste teste",
+      "privada": true
+    },
+    {
+      "id": 1796581631005,
+      "data": "2026-12-06",
+      "titulo": "Bom dia!",
+      "conteudo": "Hoje comi pão! também ganhei na loteria.",
+      "privada": false
     }
   ]
 }
