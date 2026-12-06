@@ -20,7 +20,7 @@ Para entender as regras de negócio, o escopo e a arquitetura técnica da aplica
 
 🎨 **[Design (Protótipo da página](https://stitch.withgoogle.com/projects/16391617503745330697)** - Telas interativas da aplicação.
 
-🌐 **Site em GitHub Pages** - [Clique aqui.](https://tsuiixd.github.io/digital-gardens-logbook/index.html)
+🌐 **[Link do Site](https://tsuiixd.github.io/digital-gardens-logbook/index.html)** - Site em GitHub Pages.
 
 ## 💻 Tecnologias e Dependências
 
